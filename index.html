@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akash Parekh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE professional high-school portfolio, quiet and precise
+   IDEA a drafting sheet at night: black paper with the blueprint grid, cards laid on top
+   PICTURE the hero card with a highlights strip; timeline and image cards below
+   COLOUR black ground, white grid and ink, translucent white cards (fixed in both themes)
+   TYPE Inter 500 for display, Inter 400 for text
+   LAYOUT pill nav; hero + side cards; highlights; experience timeline; involvement cards; about; contact; footer banner */
+:root{color-scheme:dark;--bg:#060607;--panel:#0e0e10;--ink:#f5f5f7;--soft:rgba(245,245,247,.68);--dim:rgba(245,245,247,.44);--card:rgba(255,255,255,.045);--edge:rgba(255,255,255,.14);--rule:rgba(255,255,255,.12);--acc:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+html,body,a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 8 8,crosshair}
+body{margin:0;color:var(--ink);font:15.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:500;letter-spacing:-.025em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(32px,4vw)}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:16px}
+.ph{color:var(--dim)}
+/* nav */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 10px;border-radius:999px;background:rgba(14,14,16,.82);border:1px solid var(--edge);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100% - 24px)}
+nav .links{display:flex;gap:2px}
+nav .links a{font-size:13.5px;color:var(--soft);padding:9px 14px;border-radius:999px;white-space:nowrap}
+nav .links a:hover{color:var(--ink)}
+nav .links a.act{background:rgba(255,255,255,.1);color:var(--ink)}
+nav .cta{flex:none;margin-left:12px;background:#fff;color:#0b0b0c;font-weight:500;font-size:13.5px;padding:9px 16px;border-radius:999px;white-space:nowrap}
+/* hero */
+.hero{padding-top:112px;display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);gap:14px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:28px;padding:36px 38px;align-items:center}
+.main h1{font-size:clamp(46px,6vw,76px)}
+.tag{margin:12px 0 26px;color:var(--dim)}
+.desc{color:var(--soft);max-width:48ch;margin:0}
+.photo{object-fit:cover;width:100%;aspect-ratio:3/4;border-radius:12px;border:1px dashed var(--edge);display:grid;place-items:center;color:var(--dim);font-size:13px;background:rgba(255,255,255,.03)}
+img.photo{border:1px solid var(--edge);height:auto}
+.side{display:grid;gap:14px;align-content:stretch}
+.side .card{padding:18px 20px}
+.lbl{font-size:11px;letter-spacing:.1em;color:var(--dim)}
+.side b{display:block;font-weight:600;font-size:20px;margin-top:6px;line-height:1.25}
+.side small{color:var(--dim);font-size:12.5px}
+/* highlights */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.stats .card{padding:20px 22px}
+.stats b{display:block;font-size:clamp(28px,3vw,36px);font-weight:500;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.stats span{display:block;margin-top:6px;color:var(--soft);font-size:13.5px;line-height:1.4}
+/* sections */
+section.s{padding-top:clamp(90px,11vw,140px)}
+.s h2{font-size:clamp(38px,4.6vw,56px);padding-bottom:18px;border-bottom:1px solid var(--rule);margin-bottom:40px}
+/* timeline */
+.tl{position:relative;display:grid;gap:0 12px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--rule)}
+.ti{position:relative;grid-row:1;padding-bottom:30px;display:flex;flex-direction:column;justify-content:flex-end}
+.ti.dn{grid-row:2;padding:30px 0 0;justify-content:flex-start}
+.ti::after{content:"";position:absolute;left:50%;width:1px;height:30px;background:var(--rule)}
+.ti.up::after{bottom:0}.ti.dn::after{top:0}
+.ti .dot{position:absolute;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:var(--bg);z-index:1}
+.ti.up .dot{bottom:-5px}.ti.dn .dot{top:-5px}
+.ti .card{padding:14px 16px;width:100%;display:flex;gap:12px;align-items:flex-start}
+.ti .lg{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;letter-spacing:.02em;background:rgba(255,255,255,.08);border:1px solid var(--edge)}
+.ti b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}
+.ti .role{display:block;font-size:12.5px;color:var(--soft);line-height:1.4;margin-top:2px}
+.ti .when{display:block;font-size:12.5px;color:var(--ink);margin-top:6px;white-space:nowrap}
+.ti p{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:var(--dim)}
+/* involvement cards */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ic{overflow:hidden;display:flex;flex-direction:column}
+.img{display:grid;width:100%;object-fit:cover;aspect-ratio:16/8;display:grid;place-items:center;color:var(--dim);font-size:13px;border-bottom:1px solid var(--edge);background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 12px)}
+.img.mark{position:relative;background:#fff;display:block}
+.fit{position:absolute;inset:8% 8%;display:flex;align-items:center;justify-content:center;gap:5%}
+.fit img{display:block;width:100%;height:100%;object-fit:contain}
+.fit.wide{inset:14% 8%}
+.fit.hs{inset:12% 8%}
+.fit.hs img{width:auto;flex:none}
+.fit.hs span{color:#111;font-size:clamp(18px,2.7vw,32px);font-weight:500;letter-spacing:.05em;text-transform:uppercase;line-height:1.2}
+.grid2>.ic:last-child:nth-child(odd){grid-column:1/-1}
+.grid2>.ic:last-child:nth-child(odd) .img{aspect-ratio:16/4}
+.ic .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.ic .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px}
+.ic h3{font-size:22px;font-weight:600;letter-spacing:-.015em}
+.ic time{font-size:13px;color:var(--dim);white-space:nowrap}
+.ic .role{margin:6px 0 0;color:var(--ink);font-size:14.5px}
+.ic ul{margin:12px 0 16px;padding-left:18px;color:var(--soft)}
+.ic li{margin:3px 0}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pills span{font-size:11px;letter-spacing:.06em;color:var(--soft);border:1px solid var(--edge);border-radius:999px;padding:4px 10px;white-space:nowrap}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:56px;align-items:start}
+.about .photo{aspect-ratio:4/5}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.1em;color:var(--dim)}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--soft)}
+.about h3{font-size:24px;font-weight:600;margin:12px 0 12px;letter-spacing:-.01em}
+.about .deg{color:var(--soft);margin:0 0 6px;font-size:17px}
+.about .pills{margin:20px 0 0}
+.about .prog{border-top:1px solid var(--rule);margin-top:28px;padding-top:24px;display:grid;gap:18px}
+.about .prog b{display:block;font-weight:600;font-size:16.5px}
+.about .prog span{display:block;color:var(--dim);font-size:13.5px}
+.about .prog p{margin:4px 0 0;color:var(--soft);max-width:60ch}
+/* contact */
+.contact{text-align:center;padding:clamp(100px,13vw,150px) 0 70px}
+.contact h2{font-size:clamp(38px,4.6vw,56px)}
+.contact p{color:var(--soft);margin:14px 0 28px}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.btns a{padding:12px 22px;border-radius:999px;border:1px solid var(--edge);font-weight:500;font-size:14.5px}
+.btns a:hover{background:rgba(255,255,255,.08)}
+.btns a.pri{background:#fff;color:#0b0b0c;border-color:#fff}
+/* footer banner */
+footer{border-top:1px solid var(--rule);background:rgba(6,6,7,.85)}
+footer .in{max-width:1240px;margin:0 auto;padding:22px max(32px,4vw);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+footer .nm{font-size:15px;color:var(--soft)}
+footer .icons{display:flex;gap:6px}
+footer .icons a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--soft);transition:color .15s,background .15s}
+footer .icons a:hover,footer .icons a:focus-visible{color:var(--ink);background:rgba(255,255,255,.08)}
+footer .icons svg{width:19px;height:19px}
+footer .r{justify-self:end;font-size:13px;letter-spacing:.02em;color:var(--dim)}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,1fr)}.about .photo{max-width:300px}}
+@media(max-width:860px){.tl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.tl::before,.ti::after,.ti .dot{display:none}.ti,.ti.dn{grid-row:auto!important;grid-column:auto!important;padding:0 0 12px}.grid2{grid-template-columns:minmax(0,1fr)}nav .links a.opt{display:none}}
+@media(max-width:860px){.grid2>.ic:last-child:nth-child(odd) .img{aspect-ratio:16/8}}
+@media(max-width:600px){.wrap{padding:0 18px}.main{grid-template-columns:minmax(0,1fr);padding:26px 22px}.photo{max-width:170px}.side{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr)!important}.stats b{font-size:28px}footer .in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}footer .r{justify-self:center}}
+/* builds */
+.img.draw{position:relative;display:block;background:rgba(255,255,255,.02)}
+.img.name{display:grid;place-items:center;padding:20px;text-align:center}
+.img.name b{color:var(--ink);font-size:clamp(28px,3.4vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.img.name b::before{content:"";display:block;width:40px;height:2px;margin:0 auto 16px;background:var(--acc)}
+.bd .role{color:var(--acc);font-size:12.5px;letter-spacing:.04em}
+.bdesc{margin:12px 0 0;color:var(--ink);font-size:15.5px}
+.bd ul{margin:12px 0 4px}
+.img.name span{display:block;margin-top:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+/* orange accents */
+.stats b{color:var(--acc)}
+.lbl{color:var(--acc)}
+.s h2{position:relative}
+.s h2::after{content:"";position:absolute;left:0;bottom:-1px;width:72px;height:2px;background:var(--acc)}
+.ti .when,.ic time{color:var(--ink)}
+.ti .dot{background:var(--acc);border-color:var(--acc)}
+.ic ul{list-style:none;padding-left:0}
+.ic li{position:relative;padding-left:22px}
+.ic li::before{content:"\2014";position:absolute;left:0;color:var(--acc)}
+.tag{color:var(--soft)}
+.tag::before{content:"\2014\00a0";color:var(--acc)}
+nav .links a.act{box-shadow:inset 0 -2px 0 var(--acc)}
+.pills span:hover{border-color:var(--acc);color:var(--ink)}
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Sections">
+  <div class="links">
+    <a href="#experience">Experience</a>
+    <a href="#involvements" class="opt">Involvements</a>
+    <a href="#projects" class="opt">Builds</a>
+  </div>
+  <a class="cta" href="#contact">Contact Me &rarr;</a>
+</nav>
+
+<main class="wrap">
+  <div class="hero" id="home">
+    <div class="card main">
+      <div>
+        <h1>Akash Parekh</h1>
+        <p class="tag">Robotics &middot; Engineering &middot; Leadership</p>
+        <p class="desc">Senior at Vestavia Hills High School in Alabama. I captain VEX Robotics Team 99040B, mentor younger robotics teams, and lead service work across the Birmingham area.</p>
+      </div>
+      <img class="photo" src="headshot.jpg" alt="Portrait of Akash Parekh">
+    </div>
+    <div class="side">
+      <div class="card"><div class="lbl">EDUCATION</div><b>Vestavia Hills High School</b><small>Vestavia Hills, Alabama</small><br><small>4.76 weighted GPA &middot; 35 ACT</small></div>
+      <div class="card"><div class="lbl">GRADUATING</div><b>May 2027</b><small>Class of 2027</small></div>
+    </div>
+  </div>
+
+  <div class="stats" aria-label="Highlights">
+    <div class="card"><b>7th</b><span>previously ranked in the world, out of 11,000+ VEX teams</span></div>
+    <div class="card"><b>3&times;</b><span>VEX Worlds qualifier and 4&times; Alabama State qualifier</span></div>
+    <div class="card"><b>27</b><span>regional robotics awards from across Alabama</span></div>
+    <div class="card"><b>$30K</b><span>raised for Children's of Alabama with Key Club</span></div>
+  </div>
+
+  <section class="s" id="experience">
+    <h2>Experience</h2>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <section class="s" id="involvements">
+    <h2>Involvements</h2>
+    <div class="grid2" id="inv"></div>
+  </section>
+
+  <section class="s" id="projects">
+    <h2>Builds</h2>
+    <div class="grid2 builds" id="builds"></div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="in">
+    <span class="nm">Akash Parekh</span>
+    <div class="icons">
+      <a href="https://github.com/akashjparekh-tech" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.880-1.37-.52-1.33-1.28-1.690-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.030 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/akash-parekh-4926b2371/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.120 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a href="mailto:akashjparekh@gmail.com" aria-label="Email akashjparekh@gmail.com" title="akashjparekh@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3z M3.5 6l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+    </div>
+    <span class="r">akashjparekh@gmail.com</span>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const exp=[
+  ['Cahaba Pharmacy','Pharmacy Assistant','2021 – 2024','Managed inventory, reordered stock and ran the register.'],
+  ['McWane Science Center','Teen Volunteer','Summer 2023','Led science experiments and supervised groups of 20–30 campers.'],
+  ['Kumon Learning Center','Tutor','2024 – 2026','Tutored 30 students one-on-one and supported 150+ students at the center.'],
+  ['Alabama Governor’s School','Selected Student','Summer 2026','One of 100 students chosen statewide.'],
+  ['Alabama Boys State','Delegate and Chief Information Officer','Summer 2026','One of about 550 delegates from Alabama.']
+];
+const tl=$('tl');
+tl.style.gridTemplateColumns=`repeat(${exp.length},minmax(0,1fr))`;
+const ini=o=>o.replace(/[\u2019']s\b/g,'').split(/\s+/).filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).join('').slice(0,3);
+tl.innerHTML=exp.map(([o,r,w,p],i)=>`<div class="ti ${i%2?'dn':'up'}" style="grid-column:${i+1}"><span class="dot"></span><div class="card"><span class="lg" aria-hidden="true">${ini(o)}</span><div><b>${o}</b><span class="role">${r}</span><span class="when">${w}</span><p>${p}</p></div></div></div>`).join('');
+
+const inv=[
+  {t:'VEX Robotics, Team 99040B',img:'robotics.jpg',alt:'Team 99040B with their robots and tournament trophies',d:'2023 – Present',r:'Team Captain and Engineering Notebook Manager',
+   l:['Previously ranked 7th in the world out of 11,000+ VEX teams','Wrote and edited 1,000+ pages of engineering documentation','Produced 20+ CAD drawings for the team’s robots'],
+   p:['3× WORLDS QUALIFIER','4× ALABAMA STATE QUALIFIER','4TH, TECHNOLOGY DIVISION','27 REGIONAL AWARDS','STATE DESIGN AWARD 2024']},
+  {t:'Alabama Key Club District',logo:'logo-keyclub.png',la:'Key Club Alabama District logo',sub:'Alabama District',d:'2023 – Present',r:'District Board Member and Webmaster · former Lt. Governor, Division 6',
+   l:['Led 8 high schools and 5 Kiwanis clubs as Lt. Governor','Helped raise $30K for Children’s of Alabama','Helped run a statewide convention of 300 members'],
+   p:['DISTRICT BOARD','WEBMASTER','SERVICE']},
+  {t:'UAB Birmingham Robotics Initiative',logo:'logo-uab.png',wide:1,la:'University of Alabama at Birmingham logo',sub:'Birmingham Robotics Initiative',d:'2025 – Present',r:'Mentor',
+   l:['Mentored two FRC teams at G.W. Carver High School','Helped with mechanical design, troubleshooting and engineering notebooks'],
+   p:['FRC','MENTORSHIP','STEM OUTREACH']},
+  {t:'Vestavia Hills Tennis',img:'tennis.jpg',alt:'Vestavia Hills tennis team with the 2026 state championship trophy',d:'2023 – Present',r:'Team Captain · No. 6 Varsity',
+   l:['Three 7A state championships with the team','UTR rating: 7.08 singles, 6.39 doubles'],
+   p:['3× 7A STATE CHAMPIONS','2026 LOVE OF THE GAME AWARD']}
+];
+$('inv').innerHTML=inv.map(c=>`<div class="card ic">${c.img?`<img class="img" src="${c.img}" alt="${c.alt}">`:`<div class="img mark"><div class="fit${c.wide?' wide':''}${c.hs?' hs':''}"><img src="${c.logo}" alt="${c.la}">${c.hs?'<span>Greater Birmingham<br>Humane Society</span>':''}</div></div>`}<div class="body"><div class="top"><h3>${c.t}</h3><time>${c.d}</time></div><p class="role">${c.r}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pills">${c.p.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`).join('');
+
+const builds=[
+  {t:'Autonomous Tilling Robot',k:'Robotics · Sustainability · CAD',
+   d:'Every harvest season, farmers in northern India burn millions of tons of leftover crop stubble, blanketing the region in smog. This robot offers smallholder farmers an affordable alternative: it tills the stubble directly back into the soil, cutting air pollution while returning nutrients to the field and sparing farmers the cost and labor of clearing it.',
+   s:['Modeled the complete assembly in CAD, from the square-tube chassis to the individual tines','Engineered a chain-and-sprocket drive to deliver torque to the rotary tiller','Designed an actuator-driven lift so tilling depth can be adjusted on the fly','Packaged the batteries and control electronics neatly within the frame']},
+  {t:'IR Transmitter',k:'Embedded Systems · Electronics',
+   d:'A custom infrared transmitter that reproduces the signals of everyday remote controls with precision.',
+   s:['Decoded the signal patterns used by commercial remotes','Programmed a microcontroller to generate modulated infrared pulses','Designed and wired the LED driver circuit for reliable range']},
+  {t:'Wi-Fi Radar',k:'Signal Processing · Web Development',
+   d:'A sensing system that turns ordinary Wi-Fi signals into a form of radar, detecting movement through subtle changes in the wireless environment.',
+   s:['Captured and filtered live Wi-Fi signal measurements','Developed detection logic to separate real motion from background noise','Built a web dashboard to visualize readings in real time']},
+  {t:'Nerf Blaster',k:'Mechanical Design · Electronics',
+   d:'A motorized foam-dart blaster designed, printed and wired entirely by hand.',
+   s:['Designed and 3D-printed a custom housing','Wired the flywheel motors and trigger electronics','Tuned the dart feed for consistent, reliable firing']}
+];
+$('builds').innerHTML=builds.map(b=>`<div class="card ic bd"><div class="body"><h3>${b.t}</h3><p class="role">${b.k}</p><p class="bdesc">${b.d}</p><ul>${b.s.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+// highlight the section in view
+const links=[...document.querySelectorAll('nav .links a')];
+const onScroll=()=>{let cur='';for(const a of links){const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<160)cur=a.getAttribute('href')}links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')===cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
